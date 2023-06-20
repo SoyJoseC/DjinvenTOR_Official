@@ -29,7 +29,7 @@ class Order(models.Model):
         verbose_name_plural = 'Staff Order'
 
     def __str__(self):
-        return f'{self.product} order by {self.staff.username}'
+        return f'{self.product} order by {self.staff}'
 
 
 
