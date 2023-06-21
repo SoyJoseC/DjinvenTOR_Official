@@ -36,10 +36,33 @@ def index(request):
 
 @login_required()
 def staff(request):
-    workers = User.objects.all()
-    workers_count = workers.count()
-    orders_count = Order.objects.all().count()
-    product_count = Product.objects.all().count()
+     
+
+    if request.user.is_staff:
+        workers = User.objects.all() #ORM
+        items = Product.objects.all()
+        orders_count = Order.objects.all().count()
+        workers_count = workers.count()
+        product_count = items.count()
+    else: 
+        match request.user.profile.store:
+            case "Arnos Vale" as st:
+                print(request.user.profile.store)
+                workers = User.objects.filter(profile=request.user.profile)
+                items = Product.objects.filter(store=st)
+
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+                product_count = items.count()
+            case "Kingstown" as st:
+                workers = User.objects.filter(profile=request.user.profile)
+                items = Product.objects.filter(store=st)
+
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+
+                # workers_count = User.objects.filter(store=st).count()
+                product_count = items.count()
 
     context = {
         'workers': workers,
@@ -59,11 +82,27 @@ def staff_detail(request,pk):
 
 @login_required()
 def product(request):
-    items = Product.objects.all() #ORM
-    # items = Product.objects.raw('SELECT * FROM dashboard_product')
-    orders_count = Order.objects.all().count()
-    workers_count = User.objects.all().count()
-    product_count = items.count()
+    if request.user.is_staff:
+        items = Product.objects.all() #ORM
+        # items = Product.objects.raw('SELECT * FROM dashboard_product')
+        orders_count = Order.objects.all().count()
+        workers_count = User.objects.all().count()
+        product_count = items.count()
+    else: 
+        match request.user.profile.store:
+            case "Arnos Vale" as st:
+                print(request.user.profile.store)
+                items = Product.objects.filter(store=st)
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+                product_count = items.count()
+            case "Kingstown" as st:
+                items = Product.objects.filter(store=st)
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+
+                # workers_count = User.objects.filter(store=st).count()
+                product_count = items.count()
 
     if request.method == 'POST':
         form = ProductForm(request.POST)
@@ -108,13 +147,31 @@ def product_update(request, pk):
 
 @login_required()
 def order(request):
-    orders = Order.objects.all()
-    orders_count = orders.count()
-    workers_count = User.objects.all().count()
-    product_count = Product.objects.all().count()
+    if request.user.is_staff:
+        orders = Order.objects.all() #ORM
+        items = Product.objects.all()
+        orders_count = Order.objects.all().count()
+        workers_count = User.objects.all().count()
+        product_count = items.count()
+    else: 
+        match request.user.profile.store:
+            case "Arnos Vale" as st:
+                orders = Order.objects.filter(store=st)
+                items = Product.objects.filter(store=st)
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+                product_count = items.count()
+            case "Kingstown" as st:
+                orders = Order.objects.filter(store=st)
+                items = Product.objects.filter(store=st)
+                orders_count = Order.objects.filter(store=st).count()
+                workers_count = User.objects.filter(profile=request.user.profile).count()
+
+                # workers_count = User.objects.filter(store=st).count()
+                product_count = items.count()
 
     context = {
-        'orders':orders,
+        'orders': orders,
         'workers_count': workers_count,
         'orders_count' : orders_count,
         'product_count' : product_count,
