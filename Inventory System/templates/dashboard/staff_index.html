@@ -9,7 +9,9 @@
                 <div class="card-body">
                     <form method="POST">
                         {% csrf_token %}
-                        {{ form}}
+                        {{ form.product}}
+                        {{form.order_quantity}}
+                        <input type="hidden" name="store" value="{{user.profile.store}}">
                         <input class="btn btn-info btn-block" type="submit" value="Make Request">
                     </form>
                 </div>

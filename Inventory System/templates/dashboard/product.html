@@ -19,7 +19,11 @@
             <hr>
             <form method="POST">
                 {% csrf_token %}
-                {{ form}}
+
+                {{ form.name}}
+                {{form.category}}
+                {{form.quantity}}
+                <input type="hidden" name="store" value="{{user.profile.store}}">
                 <input class="btn btn-success btn-block" type="submit" value="Add">
             </form>
         </div>
