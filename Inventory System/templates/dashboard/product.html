@@ -1,7 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'base1.html' %}
 {% block title %} Product Page {% endblock %}
 
 {% block content %}
+<div class="main-content">
+    <section class="section">
 {% include 'partials/topnav.html' %}
 <div class="row my-4">
     <div class="col-md-4">
@@ -49,5 +51,7 @@
             </tbody>
         </table>
     </div>
+</div>
+</section>
 </div>
 {% endblock %}

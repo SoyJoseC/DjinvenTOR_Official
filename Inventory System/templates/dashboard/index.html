@@ -1,131 +1,143 @@
-{% extends 'base.html' %}
+{% extends 'base1.html' %}
 {% block title %}Home Page{% endblock %}
 
 {% block content %}
 {% if user.is_authenticated and user.is_staff and user.is_superuser %}
-{% include 'partials/topnav.html' %}
-<div class="row ">
-    <div class="col-md-6 my-4">
-        <div class="bg-white">
-            <div class="card-body">
-                <canvas id="myChart1" width="400" height="300"></canvas>
-                <script>
-                    var ctx = document.getElementById('myChart1').getContext('2d');
-                    var myChart1 = new Chart(ctx, {
-                        type: 'pie',
-                        data: {
-                            labels: [{% for order in orders %} '{{ order.product.name }}', {% endfor%}],
-                    datasets: [{
-                        label: 'Number of Products',
-                        data: [{% for order in orders %} {{order.order_quantity}}, {% endfor %}],
-                        backgroundColor: [
-                            'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)',
-                            'rgba(153, 102, 255, 1)',
-                            'rgba(255, 159, 64, 1)',
-    
-                            'rgba(25, 99, 132, 1)',
-                            'rgba(254, 112, 235, 1)',
-                            'rgba(55, 216, 86, 1)',
-                            'rgba(175, 182, 150, 1)',
-                            'rgba(143, 112, 265, 1)',
-                            'rgba(235, 109, 24, 1)'
-                        ],
-                            borderColor: [
-                            'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)',
-                            'rgba(153, 102, 255, 1)',
-                            'rgba(255, 159, 64, 1)',
-    
-                            'rgba(25, 99, 132, 1)',
-                            'rgba(254, 112, 235, 1)',
-                            'rgba(55, 216, 86, 1)',
-                            'rgba(175, 182, 150, 1)',
-                            'rgba(143, 112, 265, 1)',
-                            'rgba(235, 109, 24, 1)'
-                            ],
-                                borderWidth: 1
-                    }]
-                        },
-                    options: {
-                        scales: {
-                            yAxes: [{
-                                ticks: {
-                                    beginAtZero: true
+
+<div class="main-content">
+ <section class="section">
+    {% include 'partials/topnav.html' %}
+    <div class="row ">
+        <div class="col-md-6 my-4">
+            <div class="bg-white">
+                <div class="card-body">
+                    <canvas id="myChart1" width="400" height="300"></canvas>
+                    <script>
+                        var ctx = document.getElementById('myChart1').getContext('2d');
+                        var myChart1 = new Chart(ctx, {
+                            type: 'pie',
+                            data: {
+                                labels: [
+                                    {% for order in orders %}
+                                    '{{ order.product.name }}',
+                                    {% endfor %}
+                                ],
+                                datasets: [{
+                                    label: 'Number of Products',
+                                    data: [
+                                        {% for order in orders %}
+                                        {{ order.order_quantity }},
+                                        {% endfor %}
+                                    ],
+                                    backgroundColor: [
+                                        'rgba(255, 99, 132, 1)',
+                                        'rgba(54, 162, 235, 1)',
+                                        'rgba(255, 206, 86, 1)',
+                                        'rgba(75, 192, 192, 1)',
+                                        'rgba(153, 102, 255, 1)',
+                                        'rgba(255, 159, 64, 1)',
+                                        'rgba(25, 99, 132, 1)',
+                                        'rgba(254, 112, 235, 1)',
+                                        'rgba(55, 216, 86, 1)',
+                                        'rgba(175, 182, 150, 1)',
+                                        'rgba(143, 112, 265, 1)',
+                                        'rgba(235, 109, 24, 1)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(255, 99, 132, 1)',
+                                        'rgba(54, 162, 235, 1)',
+                                        'rgba(255, 206, 86, 1)',
+                                        'rgba(75, 192, 192, 1)',
+                                        'rgba(153, 102, 255, 1)',
+                                        'rgba(255, 159, 64, 1)',
+                                        'rgba(25, 99, 132, 1)',
+                                        'rgba(254, 112, 235, 1)',
+                                        'rgba(55, 216, 86, 1)',
+                                        'rgba(175, 182, 150, 1)',
+                                        'rgba(143, 112, 265, 1)',
+                                        'rgba(235, 109, 24, 1)'
+                                    ],
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                scales: {
+                                    yAxes: [{
+                                        ticks: {
+                                            beginAtZero: true
+                                        }
+                                    }]
                                 }
-                            }]
+                            }
+                        });
+                    </script>
+                </div>
+                
+            </div>
+        </div>
+        <div class="col-md-6 my-4">
+            <div class="bg-white">
+                <div class="card-body">
+                    <canvas id="myChart" width="400" height="300"></canvas>
+                    <script>
+                        var ctx = document.getElementById('myChart').getContext('2d');
+                        var myChart = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: [{% for product in products %} '{{product.name }}', {% endfor %}],
+                        datasets: [{
+                            label: 'Orders',
+                            data: [{% for product in products %} {{ product.quantity }}, {% endfor %}],
+                            backgroundColor: [
+                            'rgba(255, 99, 132, 1)',
+                                'rgba(54, 162, 235, 1)',
+                                'rgba(255, 206, 86, 1)',
+                                'rgba(75, 192, 192, 1)',
+                                'rgba(153, 102, 255, 1)',
+                                'rgba(255, 159, 64, 1)',
+        
+                                'rgba(25, 99, 132, 1)',
+                                'rgba(254, 112, 235, 1)',
+                                'rgba(55, 216, 86, 1)',
+                                'rgba(175, 182, 150, 1)',
+                                'rgba(143, 112, 265, 1)',
+                                'rgba(235, 109, 24, 1)'
+                            ],
+                                borderColor: [
+                                'rgba(255, 99, 132, 1)',
+                                'rgba(54, 162, 235, 1)',
+                                'rgba(255, 206, 86, 1)',
+                                'rgba(75, 192, 192, 1)',
+                                'rgba(153, 102, 255, 1)',
+                                'rgba(255, 159, 64, 1)',
+        
+                                'rgba(25, 99, 132, 1)',
+                                'rgba(254, 112, 235, 1)',
+                                'rgba(55, 216, 86, 1)',
+                                'rgba(175, 182, 150, 1)',
+                                'rgba(143, 112, 265, 1)',
+                                'rgba(235, 109, 24, 1)'
+                                ],
+                                    borderWidth: 1
+                        }]
+                            },
+                        options: {
+                            scales: {
+                                yAxes: [{
+                                    ticks: {
+                                        beginAtZero: true
+                                    }
+                                }]
+                            }
                         }
-                    }
-                    });
-                </script>
+                        });
+                    </script>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-md-6 my-4">
-        <div class="bg-white">
-            <div class="card-body">
-                <canvas id="myChart" width="400" height="300"></canvas>
-                <script>
-                    var ctx = document.getElementById('myChart').getContext('2d');
-                    var myChart = new Chart(ctx, {
-                        type: 'bar',
-                        data: {
-                            labels: [{% for product in products %} '{{product.name }}', {% endfor %}],
-                    datasets: [{
-                        label: 'Orders',
-                        data: [{% for product in products %} {{ product.quantity }}, {% endfor %}],
-                        backgroundColor: [
-                        'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)',
-                            'rgba(153, 102, 255, 1)',
-                            'rgba(255, 159, 64, 1)',
-    
-                            'rgba(25, 99, 132, 1)',
-                            'rgba(254, 112, 235, 1)',
-                            'rgba(55, 216, 86, 1)',
-                            'rgba(175, 182, 150, 1)',
-                            'rgba(143, 112, 265, 1)',
-                            'rgba(235, 109, 24, 1)'
-                        ],
-                            borderColor: [
-                            'rgba(255, 99, 132, 1)',
-                            'rgba(54, 162, 235, 1)',
-                            'rgba(255, 206, 86, 1)',
-                            'rgba(75, 192, 192, 1)',
-                            'rgba(153, 102, 255, 1)',
-                            'rgba(255, 159, 64, 1)',
-    
-                            'rgba(25, 99, 132, 1)',
-                            'rgba(254, 112, 235, 1)',
-                            'rgba(55, 216, 86, 1)',
-                            'rgba(175, 182, 150, 1)',
-                            'rgba(143, 112, 265, 1)',
-                            'rgba(235, 109, 24, 1)'
-                            ],
-                                borderWidth: 1
-                    }]
-                        },
-                    options: {
-                        scales: {
-                            yAxes: [{
-                                ticks: {
-                                    beginAtZero: true
-                                }
-                            }]
-                        }
-                    }
-                    });
-                </script>
-            </div>
-        </div>
-    </div>
-</div>
+ </section>
+</div>    
 {% else %}
 {% include 'dashboard/staff_index.html' %}
 {% endif%}
