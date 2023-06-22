@@ -5,8 +5,24 @@
         <div class="card-body">
             <form method="POST">
                 {% csrf_token %}
-                {{ form.product}}
-                {{ form.order_quantity}}
+                <div class="form-outline mb-4">
+                    
+                    <select name="product" class="select form-control">
+                        
+                        <option disabled>-----</option>
+                        {% for i in items %}
+                        <option value="{{i.name}}">{{i.name}}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    <label class="form-label" for="id_product" placeholder="Enter product">Product</label>
+                </div>
+
+                <div class="form-outline mb-4">
+                    <input type="number" name="order_quantity" id="id_order_quantity" class="form-control form-control-lg" required/>
+                    <label class="form-label" for="id_order_quantity" placeholder="Enter a valid quantity">Quantity</label>
+                </div>
+              
                 <input type="hidden" name="store" value="{{user.profile.store}}">
                 <input class="btn btn-info btn-block" type="submit" value="Make Request">
             </form>

@@ -2,7 +2,7 @@ from django.contrib import admin
 from .models import Product, Order
 from django.contrib.auth.models import Group
 
-admin.site.site_header = 'KenInventory Dashboard'
+admin.site.site_header = 'SkinCare Admin Panel'
 
 class ProductAdmin(admin.ModelAdmin):
     list_display = ('name','category','quantity',)

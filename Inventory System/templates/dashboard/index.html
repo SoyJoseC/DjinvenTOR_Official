@@ -12,6 +12,7 @@
             <div class="bg-white">
                 <div class="card-body">
                     <canvas id="myChart1" width="400" height="300"></canvas>
+                    <h6 class="align-center" style="color:black;">Orders</h6>
                     <script>
                         var ctx = document.getElementById('myChart1').getContext('2d');
                         var myChart1 = new Chart(ctx, {
@@ -86,7 +87,7 @@
                             data: {
                                 labels: [{% for product in products %} '{{product.name }}', {% endfor %}],
                         datasets: [{
-                            label: 'Orders',
+                            label: 'Items',
                             data: [{% for product in products %} {{ product.quantity }}, {% endfor %}],
                             backgroundColor: [
                             'rgba(255, 99, 132, 1)',

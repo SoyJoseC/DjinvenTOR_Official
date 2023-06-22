@@ -81,13 +81,23 @@ def staff_detail(request,pk):
     return render(request, 'dashboard/staff_detail.html',context)
 
 @login_required()
+def staff_delete(request, pk):
+    item = User.objects.get(id=pk)
+    if request.method == 'POST':
+        item.delete()
+        return redirect('dashboard-staff')
+    return render(request, 'dashboard/staff_delete.html')
+
+@login_required()
 def product(request):
+    
     if request.user.is_staff:
         items = Product.objects.all() #ORM
         # items = Product.objects.raw('SELECT * FROM dashboard_product')
         orders_count = Order.objects.all().count()
         workers_count = User.objects.all().count()
         product_count = items.count()
+        form = ProductForm()
     else: 
         match request.user.profile.store:
             case "Arnos Vale" as st:
@@ -111,8 +121,9 @@ def product(request):
             product_name = form.cleaned_data.get('name')
             messages.success(request,f'{product_name} has been added.')
             return redirect('dashboard-product')
-    else:
-        form = ProductForm()
+        else:
+            form = ProductForm()
+            
     context = {
         'items':items,
         'form': form,
@@ -185,6 +196,7 @@ def order(request):
     else:
         form = OrderForm()
     context = {
+        'items': items,
         'form': form,
         'orders': orders,
         'workers_count': workers_count,

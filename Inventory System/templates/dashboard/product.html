@@ -20,11 +20,29 @@
             <form method="POST">
                 {% csrf_token %}
 
-                {{ form.name}}
-                {{form.category}}
-                {{form.quantity}}
+                <div class="form-outline mb-4">
+                    <input type="text" name="name" id="id_name" class="form-control form-control-lg" required/>
+                    <label class="form-label" for="id_name" placeholder="Enter a valid name">Name</label>
+                </div>
+
+                <div class="form-outline mb-4">
+                    <input type="number" name="quantity" id="id_quantity" class="form-control form-control-lg" required/>
+                    <label class="form-label" for="id_quantity" placeholder="Enter a valid quantity">Quantity</label>
+                </div>
+
+                <div class="form-outline mb-4">
+                    <select name="category" class="select form-control">
+                        <option disabled>-----</option>
+                        <option value="Stationary">Stationary</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Food">Food</option>
+                        <option value="Cosmetics">Cosmetics</option>
+                    </select>
+                    <label class="form-label" for="id_category" placeholder="Enter category">Category</label>
+                </div>
+
                 <input type="hidden" name="store" value="{{user.profile.store}}">
-                <input class="btn btn-success btn-block" type="submit" value="Add">
+                <input class="btn btn-info btn-block" type="submit" value="Add">
             </form>
         </div>
     </div>

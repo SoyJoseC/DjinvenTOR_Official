@@ -13,6 +13,7 @@
             <thead class="bg-info text-white">
                 <tr>
                     <th scope="col"></th>
+                    <th scope="col"></th>
                     <th scope="col">First</th>
                     <th scope="col">Phone</th>
                     <th scope="col">Email</th>
@@ -21,8 +22,8 @@
             <tbody>
                 {% for worker in workers %}
                 <tr>
-                    <th scope="row"><a class="btn btn-info btn-sm"
-                            href="{% url 'dashboard-staff-detail' worker.id %}">View</a></th>
+                    <th scope="row"><a class="btn btn-info btn-sm" href="{% url 'dashboard-staff-detail' worker.id %}">View</a></th>
+                    <th scope="row"><a class="btn btn-info btn-sm" href="{% url 'dashboard-staff-delete' worker.id %}">Delete</a></th>
                     <td>{{ worker.username }}</td>
                     <td>{{ worker.profile.phone }}</td>
                     <td>{{ worker.email }}</td>
