@@ -170,7 +170,22 @@ def order(request):
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
 
+    if request.method == 'POST':
+        # form = OrderForm(request.POST)
+        # if form.is_valid():
+        #     form.save()
+        #     product_name = form.cleaned_data.get('name')
+        #     messages.success(request,f'{product_name} has been added.')
+        #     return redirect('dashboard-order')
+        form = OrderForm(request.POST)
+        if form.is_valid():
+            instance = form.save(commit=False)
+            instance.staff = request.user
+            instance.save()
+    else:
+        form = OrderForm()
     context = {
+        'form': form,
         'orders': orders,
         'workers_count': workers_count,
         'orders_count' : orders_count,
