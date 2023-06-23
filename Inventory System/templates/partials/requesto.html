@@ -1,3 +1,11 @@
+
+{% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
 <div class="card">
         <div class="card-header">
             Make Request
@@ -11,7 +19,7 @@
                         
                         <option disabled>-----</option>
                         {% for i in items %}
-                        <option value="{{i.name}}">{{i.name}}</option>
+                        <option value="{{i.id}}">{{i.name}}</option>
                         {% endfor %}
                     </select>
                     

@@ -12,6 +12,7 @@ CATEGORY = (
 STORE = (
     ('Arnos Vale','Arnos Vale'),
     ('Kingstwon','Kingstwon'),
+    ('N/A', 'N/A')
    
 )
 

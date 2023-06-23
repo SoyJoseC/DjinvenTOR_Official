@@ -9,6 +9,8 @@ from django.contrib import messages
 # Create your views here.
 @login_required()
 def index(request):
+    if not request.user.is_staff:
+        return redirect("dashboard-order")
     orders = Order.objects.all()
     products = Product.objects.all()
     orders_count = orders.count()
@@ -90,14 +92,28 @@ def staff_delete(request, pk):
 
 @login_required()
 def product(request):
+    form = ProductForm()
     
+    if request.method == 'POST':
+        
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            product_name = form.cleaned_data.get('name')
+            messages.success(request,f'{product_name} has been added.')
+            return redirect('dashboard-product')
+        else:
+            form = ProductForm()
+            
+
     if request.user.is_staff:
         items = Product.objects.all() #ORM
         # items = Product.objects.raw('SELECT * FROM dashboard_product')
         orders_count = Order.objects.all().count()
         workers_count = User.objects.all().count()
         product_count = items.count()
-        form = ProductForm()
+        
+        
     else: 
         match request.user.profile.store:
             case "Arnos Vale" as st:
@@ -114,16 +130,7 @@ def product(request):
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
 
-    if request.method == 'POST':
-        form = ProductForm(request.POST)
-        if form.is_valid():
-            form.save()
-            product_name = form.cleaned_data.get('name')
-            messages.success(request,f'{product_name} has been added.')
-            return redirect('dashboard-product')
-        else:
-            form = ProductForm()
-            
+    
     context = {
         'items':items,
         'form': form,
@@ -158,6 +165,7 @@ def product_update(request, pk):
 
 @login_required()
 def order(request):
+    form = OrderForm()
     if request.user.is_staff:
         orders = Order.objects.all() #ORM
         items = Product.objects.all()
@@ -193,6 +201,9 @@ def order(request):
             instance = form.save(commit=False)
             instance.staff = request.user
             instance.save()
+            messages.success(request,f'Order has been added.')
+            return redirect('dashboard-order')
+
     else:
         form = OrderForm()
     context = {
