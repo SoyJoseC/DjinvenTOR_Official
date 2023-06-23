@@ -8,10 +8,10 @@
  <section class="section">
     {% include 'partials/topnav.html' %}
     <div class="row ">
-        <div class="col-md-6 my-4">
+        <div class="col-md-12 my-4">
             <div class="bg-white">
                 <div class="card-body">
-                    <canvas id="myChart1" width="400" height="300"></canvas>
+                    <canvas id="myChart1" width="100" height="80"></canvas>
                     <h6 class="align-center" style="color:black;">Orders</h6>
                     <script>
                         var ctx = document.getElementById('myChart1').getContext('2d');
@@ -76,10 +76,10 @@
                 
             </div>
         </div>
-        <div class="col-md-6 my-4">
+        <div class="col-md-12 my-4">
             <div class="bg-white">
                 <div class="card-body">
-                    <canvas id="myChart" width="400" height="300"></canvas>
+                    <canvas id="myChart" width="100" height="80"></canvas>
                     <script>
                         var ctx = document.getElementById('myChart').getContext('2d');
                         var myChart = new Chart(ctx, {
