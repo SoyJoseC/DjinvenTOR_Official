@@ -29,3 +29,7 @@ urlpatterns = [
     path('profile/', user_view.profile, name='user-profile'),
     path('profile/update/', user_view.profile_update, name='user-profile-update'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+urlpatterns += [
+        path('accounts/', include('django.contrib.auth.urls')),
+]

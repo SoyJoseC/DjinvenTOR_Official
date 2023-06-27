@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-rgoiqcw6(xob)#n9+cybbb793!trzbrxj)l4x&b@pndy_%fxyp
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['45.33.102.80', 'skincarecorner.net']
+ALLOWED_HOSTS = ['45.33.102.80', 'skincarecorner.net', '127.0.0.1']
 
 
 # Application definition
@@ -130,6 +130,15 @@ MEDIA_URL = '/media/'
 STATICFILES_DIRS = [
     BASE_DIR/"static"
 ]
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = "gemhsvc@gmail.com"
+EMAIL_HOST_PASSWORD = "bqcnjikrddkjepuj"
+
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field

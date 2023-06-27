@@ -47,7 +47,9 @@
           </ul>
         </div>
         <ul class="navbar-nav-fill" style="list-style: none;">
-          <li class="dropdown"><a href="#" data-toggle="dropdown"
+          
+          {% if user.is_authenticated %}
+             <li class="dropdown"><a href="#" data-toggle="dropdown"
               class="nav-link dropdown-toggle nav-link-lg nav-link-user"> <img alt="image" src="{{user.profile.image.url}}"
                 class="user-img-radious-style"> <span class="d-sm-none d-lg-inline-block"></span></a>
             <div class="dropdown-menu dropdown-menu-right pullDown">
@@ -64,6 +66,9 @@
               </a>
             </div>
           </li>
+          {% endif %}
+            
+         
         </ul>
       </nav>
       <div class="main-sidebar sidebar-style-2">
@@ -85,21 +90,32 @@
                   data-feather="user-check"></i><span>Auth</span></a>
               <ul class="dropdown-menu">
                 
-                <li><a href="#">Reset Password</a></li>
+                <li><a href="{% url 'password_reset' %}">Reset Password</a></li>
+                
+                {% if user.is_authenticated %}
                 <li><a href="{% url 'user-logout'%}">Logout</a></li>
+                {% endif %}
+                  
+                
               </ul>
             </li>
             
             <li class="dropdown">
               <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="anchor"></i><span>Other
                   Pages</span></a>
-              <ul class="dropdown-menu">
-                <li><a class="nav-link" href="{% url 'dashboard-staff' %}">Staff List</a></li>
+              
+                
+                {% if user.is_authenticated %}
+                <ul class="dropdown-menu">
+                  <li><a class="nav-link" href="{% url 'dashboard-staff' %}">Staff List</a></li>
                 <li><a class="nav-link" href="{% url 'dashboard-product' %}">Products</a></li>
                 <li><a class="nav-link" href="{% url 'dashboard-order' %}">Order List</a></li>
                 <li><a class="nav-link" href="{% url 'user-profile' %}">Profile</a></li>
                 <li><a class="nav-link" href="invoice.html">Settings</a></li>
               </ul>
+                {% endif %}
+                  
+                
             </li>
             
           </ul>
