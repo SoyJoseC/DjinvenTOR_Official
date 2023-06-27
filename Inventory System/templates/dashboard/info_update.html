@@ -1,0 +1,35 @@
+{% extends 'base1.html' %}
+{% block title %}Update General Information{% endblock %}
+
+{% block content %}
+
+
+<div class="main-content">
+    <section class="section">
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card card-body">
+                <h5>Update</h5>
+                <hr>
+                <form method="POST">
+                    {% csrf_token %}
+    
+                    <div class="form-outline mb-4">
+                        <textarea type="text" name="general_info" id="id_general_info" class="form-control form-control-lg" value="{{info.general}}"/>
+                        <label class="form-label" for="id_general_info" >General Info</label>
+                    </div>
+    
+                    
+    
+                    
+                    <input class="btn btn-info btn-block" type="submit" value="Update">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+</div>
+
+{% endblock %}

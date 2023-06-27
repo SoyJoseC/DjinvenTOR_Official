@@ -1,5 +1,5 @@
 from django import forms
-from .models import Product, Order
+from .models import Product, Order, Info
 
 
 class ProductForm(forms.ModelForm):
@@ -9,7 +9,17 @@ class ProductForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "Name"}),
             "category":  forms.Select(attrs={"placeholder": "Category"}),
+            "store":  forms.Select(attrs={"placeholder": "Store"}),
             "quantity": forms.NumberInput(attrs={"placeholder": "Quantity"}),    
+        }
+
+
+class InfoForm(forms.ModelForm):
+    class Meta:
+        model = Info
+        fields = "__all__"
+        widgets = {
+            "general": forms.Textarea(attrs={'class': 'form-control'}),    
         }
         
 

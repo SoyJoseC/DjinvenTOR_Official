@@ -1,0 +1,58 @@
+{% extends 'base1.html' %}
+{% block title %}General Information Page{% endblock %}
+
+
+{% block content %}
+
+<div class="main-content">
+    <section class="section">
+    {% include 'partials/topnav.html' %}
+    
+        <div class="row">
+            <!--Add Form-->
+            
+            <div class="col-md-6">
+                <form method="POST">
+                    {% csrf_token %}
+                <div class="form-outline mb-4">
+                    <textarea id="id_general" class="form-control" rows="3" name="general"> </textarea>
+                    <label class="form-label" for="id_general">New Announcement</label>
+                </div>
+
+               
+                    <input class="btn btn-info" type="submit" value="Post">
+                </form>
+            </div>
+        
+            <!--Table List-->
+            <div class="col-md-6">
+                <table class="table bg-white">
+                    <thead class="bg-info text-white">
+                        <tr>
+                            <th scope="col">Info</th>
+                            <th scope="col">Activity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in general_info %}
+                        <tr>
+                            <td>{{ item.general }}</td>
+                            <td>
+                                {% comment %} <a class="btn btn-info btn-sm mr-2"
+                                    href="{% url 'info-update' item.pk %}">Edit</a> {% endcomment %}
+                                <a class="btn btn-danger btn-sm ml-2"
+                                    href="{% url 'info-delete' item.pk %}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+      
+    </section>
+</div>
+
+
+
+{% endblock %}

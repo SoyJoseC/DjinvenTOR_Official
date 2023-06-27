@@ -6,7 +6,9 @@
             </div>
             <div class="card-body">
                 <marquee behavior="" direction="">
-                    <h3 class="my-4">New Information</h3>
+                    {% for i in general_info %}
+                    <h3 class="my-4">{{i.general}}</h3>
+                    {% endfor %}
                 </marquee>
             </div>
         </div>

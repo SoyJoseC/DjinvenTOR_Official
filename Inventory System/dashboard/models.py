@@ -11,10 +11,13 @@ CATEGORY = (
 
 STORE = (
     ('Arnos Vale','Arnos Vale'),
-    ('Kingstwon','Kingstwon'),
+    ('Kingstown','Kingstown'),
     ('N/A', 'N/A')
    
 )
+
+class Info(models.Model):
+    general = models.TextField(max_length=2000, blank=True, null=True)
 
 class Product(models.Model):
     name = models.CharField(max_length=100, null=True)

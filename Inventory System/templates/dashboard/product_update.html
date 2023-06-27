@@ -3,21 +3,46 @@
 
 {% block content %}
 
+
+<div class="main-content">
+    <section class="section">
 <div class="container">
     <div class="row mt-5">
         <div class="col-md-6 offset-md-3">
-            <div class="border bg-white p-3">
-                <h3>Edit Item</h3>
+            <div class="card card-body">
+                <h5>Update</h5>
                 <hr>
-                <form action="" method="POST">
+                <form method="POST">
                     {% csrf_token %}
-                    {{form}}
-                    <a class="btn btn-secondary" href="{% url 'dashboard-product' %}">Cancel</a>
-                    <input class="btn btn-info" type="submit" value="Update">
+    
+                    <div class="form-outline mb-4">
+                        <input type="text" name="name" id="id_name" class="form-control form-control-lg" value="{{prod.name}}"/>
+                        <label class="form-label" for="id_name" >Name</label>
+                    </div>
+    
+                    <div class="form-outline mb-4">
+                        <input type="number" name="quantity" id="id_quantity" class="form-control form-control-lg" value="{{prod.quantity}}"/>
+                        <label class="form-label" for="id_quantity">Quantity</label>
+                    </div>
+                    
+                    <div class="form-outline mb-4">
+                        {{form.category}}
+                        <label class="form-label" for="id_category">Category</label>
+                    </div>
+
+                    <div class="form-outline mb-4">
+                        {{form.store}}
+                        <label class="form-label" for="id_store">Store</label>
+                    </div>
+    
+                    
+                    <input class="btn btn-info btn-block" type="submit" value="Update">
                 </form>
             </div>
         </div>
     </div>
+</div>
+</section>
 </div>
 
 {% endblock %}

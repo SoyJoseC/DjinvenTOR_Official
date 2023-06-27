@@ -3,6 +3,9 @@
 
 {% block content %}
 
+<div class="main-content">
+    <section class="section">
+
 <div class="container">
     <div class="row mt-5">
         <div class="col-md-6 offset-md-3">
@@ -10,7 +13,7 @@
                 <h3>Delete Item</h3>
                 <hr>
                 <div class="alert alert-danger">
-                    <h4>Are you sure u want to Delete?</h4>
+                    <h4>Are you sure u want to delete?</h4>
                 </div>
                 <form action="" method="POST">
                     {% csrf_token %}
@@ -21,6 +24,9 @@
             </div>
         </div>
     </div>
+</div>
+
+</section>
 </div>
 
 {% endblock %}
