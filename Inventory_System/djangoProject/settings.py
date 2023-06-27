@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-rgoiqcw6(xob)#n9+cybbb793!trzbrxj)l4x&b@pndy_%fxyp
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['45.33.102.80']
+ALLOWED_HOSTS = ['45.33.102.80', 'skincarecorner.net']
 
 
 # Application definition
