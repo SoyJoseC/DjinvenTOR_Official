@@ -51,6 +51,11 @@
                     <label class="form-label" for="id_store">Store</label>
                 </div>
 
+                <div class="form-outline mb-4">
+                    <textarea type="text" name="description" id="id_description" class="form-control form-control-lg" required> </textarea>
+                    <label class="form-label" for="id_description">Description</label>
+                </div>
+
                 {% comment %} <input type="hidden" name="store" value="{{user.profile.store}}"> {% endcomment %}
                 <input class="btn btn-info btn-block" type="submit" value="Add">
             </form>

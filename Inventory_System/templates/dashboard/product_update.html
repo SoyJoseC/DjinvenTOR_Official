@@ -34,7 +34,11 @@
                         {{form.store}}
                         <label class="form-label" for="id_store">Store</label>
                     </div>
-    
+                    
+                    <div class="form-outline mb-4">
+                        <textarea type="text" name="description" id="id_description" class="form-control form-control-lg" value="{{prod.description}}"> </textarea>
+                        <label class="form-label" for="id_description">Description</label>
+                    </div>
                     
                     <input class="btn btn-info btn-block" type="submit" value="Update">
                 </form>

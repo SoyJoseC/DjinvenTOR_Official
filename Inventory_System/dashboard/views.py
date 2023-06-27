@@ -175,6 +175,8 @@ def product_update(request, pk):
 
 @login_required()
 def order(request):
+    items = ()
+    orders = ()
     form = OrderForm()
     if request.user.is_staff:
         orders = Order.objects.all() #ORM
@@ -217,6 +219,7 @@ def order(request):
 
     else:
         form = OrderForm()
+
     context = {
         'items': items,
         'form': form,

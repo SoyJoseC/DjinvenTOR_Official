@@ -57,9 +57,9 @@
               <a href="{% url 'user-profile'%}" class="dropdown-item has-icon"> <i class="far
 										fa-user"></i> Profile
               </a>
-              <a href="#" class="dropdown-item has-icon"> <i class="fas fa-cog"></i>
+              {% comment %} <a href="#" class="dropdown-item has-icon"> <i class="fas fa-cog"></i>
                 Settings
-              </a>
+              </a> {% endcomment %}
               <div class="dropdown-divider"></div>
               <a href="{% url 'user-logout'%}" class="dropdown-item has-icon text-danger"> <i class="fas fa-sign-out-alt"></i>
                 Logout
@@ -107,15 +107,17 @@
                 
                 {% if user.is_authenticated %}
                 <ul class="dropdown-menu">
+                  {% if user.is_staff %}
                   <li><a class="nav-link" href="{% url 'dashboard-staff' %}">Staff List</a></li>
-                <li><a class="nav-link" href="{% url 'dashboard-product' %}">Products</a></li>
-                <li><a class="nav-link" href="{% url 'dashboard-order' %}">Order List</a></li>
-                <li><a class="nav-link" href="{% url 'user-profile' %}">Profile</a></li>
-                {% if user.is_staff %}
-                <li><a class="nav-link" href="{% url 'info' %}">General Info Cast</a></li>
-                {% endif %}
-                <li><a class="nav-link" href="#">Settings</a></li>
-              </ul>
+                  {% endif %}
+                  <li><a class="nav-link" href="{% url 'dashboard-product' %}">Products</a></li>
+                  <li><a class="nav-link" href="{% url 'dashboard-order' %}">Order List</a></li>
+                  <li><a class="nav-link" href="{% url 'user-profile' %}">Profile</a></li>
+                  {% if user.is_staff %}
+                  <li><a class="nav-link" href="{% url 'info' %}">General Info Cast</a></li>
+                  {% endif %}
+                {% comment %} <li><a class="nav-link" href="#">Settings</a></li> {% endcomment %}
+                </ul>
                 {% endif %}
                   
                 

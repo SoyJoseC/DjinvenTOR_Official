@@ -24,12 +24,13 @@ class Product(models.Model):
     category = models.CharField(max_length=20,choices=CATEGORY,null=True)
     quantity = models.PositiveBigIntegerField(null=True)
     store = models.CharField(max_length=50, choices=STORE, default='N/A')
+    description = models.TextField(max_length=500, null=True, blank=True)
 
     class Meta:
         verbose_name_plural = 'Staff Product'
 
     def __str__(self):
-        return f'{self.name}-{self.quantity}'
+        return f'{self.name}-{self.quantity} {self.description}'
 
 class Order(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
