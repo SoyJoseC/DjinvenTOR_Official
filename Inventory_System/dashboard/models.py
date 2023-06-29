@@ -30,7 +30,7 @@ class Product(models.Model):
         verbose_name_plural = 'Staff Product'
 
     def __str__(self):
-        return f'{self.name}-{self.quantity} {self.description}'
+        return f'{self.name}'
 
 class Order(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)

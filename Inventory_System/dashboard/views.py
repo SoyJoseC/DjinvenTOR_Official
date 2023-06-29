@@ -43,8 +43,15 @@ def index(request):
 
 @login_required()
 def staff(request):
-     
+    items = ()
+    orders = ()
 
+    workers_count = 0
+    product_count = 0
+    orders_count = 0
+    general_info = ()
+    form = OrderForm()
+    general_info = ''
     if request.user.is_staff:
         workers = User.objects.all() #ORM
         items = Product.objects.all()
@@ -62,6 +69,7 @@ def staff(request):
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
+                general_info = ()
             case "Kingstown" as st:
                 workers = User.objects.filter(profile=request.user.profile)
                 items = Product.objects.filter(store=st)
@@ -71,6 +79,19 @@ def staff(request):
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
+                general_info = ()
+
+            case _:
+                items = ()
+                orders = ()
+                workers = ()
+                workers_count = 0
+                product_count = 0
+                orders_count = 0
+                general_info = ()
+                form = OrderForm()
+                general_info = ()
+
 
     context = {
         'workers': workers,
@@ -112,7 +133,6 @@ def product(request):
         else:
             form = ProductForm()
             
-
     if request.user.is_staff:
         items = Product.objects.all() #ORM
         # items = Product.objects.raw('SELECT * FROM dashboard_product')
@@ -122,7 +142,7 @@ def product(request):
         general_info = Info.objects.all()
         
         
-    else: 
+    elif not request.user.is_staff: 
         match request.user.profile.store:
             case "Arnos Vale" as st:
                 print(request.user.profile.store)
@@ -130,6 +150,7 @@ def product(request):
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
+                general_info = ()
             case "Kingstown" as st:
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
@@ -137,6 +158,19 @@ def product(request):
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
+                general_info = ()
+            case _:
+                items = ()
+                orders = ()
+                workers = ()
+                workers_count = 0
+                product_count = 0
+                orders_count = 0
+                general_info = ()
+                form = OrderForm()
+                general_info = ()
+
+
 
     
     context = {
@@ -175,9 +209,7 @@ def product_update(request, pk):
 
 @login_required()
 def order(request):
-    items = ()
-    orders = ()
-    form = OrderForm()
+    
     if request.user.is_staff:
         orders = Order.objects.all() #ORM
         items = Product.objects.all()
@@ -185,7 +217,7 @@ def order(request):
         workers_count = User.objects.all().count()
         product_count = items.count()
         general_info = Info.objects.all()
-    else: 
+    elif not request.user.is_staff: 
         match request.user.profile.store:
             case "Arnos Vale" as st:
                 orders = Order.objects.filter(store=st)
@@ -193,6 +225,7 @@ def order(request):
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
+                general_info = ()
             case "Kingstown" as st:
                 orders = Order.objects.filter(store=st)
                 items = Product.objects.filter(store=st)
@@ -201,6 +234,19 @@ def order(request):
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
+                general_info = ()
+            case _:
+                items = ()
+                orders = ()
+                workers = ()
+                workers_count = 0
+                product_count = 0
+                orders_count = 0
+                general_info = ()
+                form = OrderForm()
+                general_info = ()
+
+
 
     if request.method == 'POST':
         # form = OrderForm(request.POST)
