@@ -8,12 +8,13 @@ from django.contrib import messages
 from django.views.generic import CreateView, ListView, DeleteView, UpdateView,DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
+import collections
 
 # Create your views here.
 @login_required()
 def index(request):
     if not request.user.is_staff:
-        return redirect("dashboard-order")
+        return redirect("dashboard-product")
     orders = Order.objects.all()
     products = Product.objects.all()
     orders_count = orders.count()
@@ -61,7 +62,7 @@ def staff(request):
         general_info = Info.objects.all()
     else: 
         match request.user.profile.store:
-            case "Arnos Vale" as st:
+            case "PLT" as st:
                 print(request.user.profile.store)
                 workers = User.objects.filter(profile=request.user.profile)
                 items = Product.objects.filter(store=st)
@@ -70,7 +71,7 @@ def staff(request):
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
                 general_info = ()
-            case "Kingstown" as st:
+            case "BC" as st:
                 workers = User.objects.filter(profile=request.user.profile)
                 items = Product.objects.filter(store=st)
 
@@ -144,14 +145,14 @@ def product(request):
         
     elif not request.user.is_staff: 
         match request.user.profile.store:
-            case "Arnos Vale" as st:
+            case "PLT" as st:
                 print(request.user.profile.store)
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
                 general_info = ()
-            case "Kingstown" as st:
+            case "BC" as st:
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
@@ -219,14 +220,14 @@ def order(request):
         general_info = Info.objects.all()
     elif not request.user.is_staff: 
         match request.user.profile.store:
-            case "Arnos Vale" as st:
+            case "PLT" as st:
                 orders = Order.objects.filter(store=st)
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
                 product_count = items.count()
                 general_info = ()
-            case "Kingstown" as st:
+            case "BC" as st:
                 orders = Order.objects.filter(store=st)
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
@@ -265,7 +266,11 @@ def order(request):
 
     else:
         form = OrderForm()
-
+    
+    # Declaring namedtuple()
+    Item = collections.namedtuple('Item', ['value', 'name'])
+ 
+    
     context = {
         'items': items,
         'form': form,
@@ -273,7 +278,18 @@ def order(request):
         'workers_count': workers_count,
         'orders_count' : orders_count,
         'product_count' : product_count,
-        'general_info': general_info
+        'general_info': general_info,
+        'tor': [ 
+            Item(value='preorder', name='Pre-Order'),
+            Item(value='suggestion', name='Suggestion'),
+            Item(value='restock', name='Restock'),
+            
+        #     # ('value'= 'preorder','name'= 'Pre-Order'),
+        # ('value'= 'suggestion',
+        #   'name'= 'Suggestion',),
+        # ('value'= 'restock',
+        #     'name'= 'Restock',)
+        ]
     }
     return render(request, 'dashboard/order.html',context)
 

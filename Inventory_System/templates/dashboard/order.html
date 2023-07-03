@@ -14,7 +14,7 @@
             <thead class="bg-info text-white">
                 <tr>
                     <th scope="col">Product</th>
-                    <th scope="col">Category</th>
+                    <th scope="col">Type</th>
                     <th scope="col">Quantity</th>
                     <th scope="col">Odered by</th>
                     <th scope="col">Date</th>
@@ -24,7 +24,7 @@
                 {% for orders in orders %}
                 <tr>
                     <td>{{ orders.product }}</td>
-                    <td>{{ orders.product.category }}</td>
+                    <td>{{ orders.type_of_request }}</td>
                     <td>{{ orders.order_quantity }}</td>
                     <td>{{ orders.staff.username }}</td>
                     <td>{{ orders.date }}</td>

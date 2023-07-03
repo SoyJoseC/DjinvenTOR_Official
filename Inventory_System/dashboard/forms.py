@@ -5,10 +5,10 @@ from .models import Product, Order, Info
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ['name','category','quantity', 'store', 'description']
+        fields = ['name','quantity', 'store', 'description']
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "Name"}),
-            "category":  forms.Select(attrs={"placeholder": "Category"}),
+            # "category":  forms.Select(attrs={"placeholder": "Category"}),
             "store":  forms.Select(attrs={"placeholder": "Store"}),
             "quantity": forms.NumberInput(attrs={"placeholder": "Quantity"}),    
             "description": forms.Textarea(attrs={"placeholder": "Description"}),    
@@ -29,4 +29,4 @@ class OrderForm(forms.ModelForm):
 
     class Meta:
         model = Order
-        fields = ['product', 'order_quantity', 'store']
+        fields = ['product', 'order_quantity', 'store', "type_of_request"]

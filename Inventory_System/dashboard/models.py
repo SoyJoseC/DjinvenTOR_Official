@@ -10,10 +10,16 @@ CATEGORY = (
 )
 
 STORE = (
-    ('Arnos Vale','Arnos Vale'),
-    ('Kingstown','Kingstown'),
+    ('PLT','Pretty Little Thing Gift Shop'),
+    ('BC','Beauty Cafe'),
     ('N/A', 'N/A')
    
+)
+
+REQUESTS_TYPES = (
+    ("preorder", 'Pre-order'),
+    ("suggestion", 'Suggestion'),
+    ("restock", 'Restock')
 )
 
 class Info(models.Model):
@@ -21,7 +27,7 @@ class Info(models.Model):
 
 class Product(models.Model):
     name = models.CharField(max_length=100, null=True)
-    category = models.CharField(max_length=20,choices=CATEGORY,null=True)
+    # category = models.CharField(max_length=20,choices=CATEGORY,null=True)
     quantity = models.PositiveBigIntegerField(null=True)
     store = models.CharField(max_length=50, choices=STORE, default='N/A')
     description = models.TextField(max_length=500, null=True, blank=True)
@@ -33,11 +39,12 @@ class Product(models.Model):
         return f'{self.name}'
 
 class Order(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, null=True)
+    product = models.CharField(max_length=50)
     staff = models.ForeignKey(User, models.CASCADE, null=True)
     order_quantity = models.PositiveIntegerField(null=True)
     date = models.DateTimeField(auto_now_add=True)
     store = models.CharField(max_length=50, choices=STORE, default='N/A')
+    type_of_request= models.CharField(max_length=50, choices=REQUESTS_TYPES, default='restock')
     class Meta:
         verbose_name_plural = 'Staff Order'
 

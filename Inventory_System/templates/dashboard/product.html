@@ -30,7 +30,7 @@
                     <label class="form-label" for="id_quantity" placeholder="Enter a valid quantity">Quantity</label>
                 </div>
 
-                <div class="form-outline mb-4">
+                <!-- <div class="form-outline mb-4">
                     <select name="category" class="select form-control">
                         <option disabled>-----</option>
                         <option value="Stationary">Stationary</option>
@@ -39,14 +39,14 @@
                         <option value="Cosmetics">Cosmetics</option>
                     </select>
                     <label class="form-label" for="id_category">Category</label>
-                </div>
+                </div> -->
 
                 <div class="form-outline mb-4">
                     <select name="store" class="select form-control">
                         <option disabled>-----</option>
                         <option value="N/A">N/A</option>
-                        <option value="Kingstown">Kingstown</option>
-                        <option value="Arnos Vale">Arnos Vale</option>
+                        <option value="PLT">Pretty Little Thing Gift Shop</option>
+                        <option value="BC">Beauty Cafe</option>
                     </select>
                     <label class="form-label" for="id_store">Store</label>
                 </div>
@@ -66,7 +66,7 @@
             <thead class="bg-info text-white">
                 <tr>
                     <th scope="col">Name</th>
-                    <th scope="col">Category</th>
+                    <!-- <th scope="col">Category</th> -->
                     <th scope="col">Store</th>
                     <th scope="col">Quantity</th>
                     <th scope="col">Description</th>
@@ -79,7 +79,7 @@
                 {% for item in items %}
                 <tr>
                     <td>{{ item.name }}</td>
-                    <td>{{ item.category }}</td>
+                    <!-- <td>{{ item.category }}</td> -->
                     <td>{{ item.store }}</td>
                     <td>{{ item.quantity }}</td>
                     
