@@ -20,7 +20,7 @@
                             data: {
                                 labels: [
                                     {% for order in orders %}
-                                    '{{ order.product.name }}',
+                                    '{{ order.product }}',
                                     {% endfor %}
                                 ],
                                 datasets: [{
