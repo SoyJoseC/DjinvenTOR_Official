@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required 
 from .models import Info, Product, Order
 from .forms import ProductForm, OrderForm, InfoForm
+from user.forms import ProfileUpdateForm, UserUpdateForm
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.views.generic import CreateView, ListView, DeleteView, UpdateView,DetailView
@@ -106,10 +107,46 @@ def staff(request):
 @login_required()
 def staff_detail(request,pk):
     workers = User.objects.get(id=pk)
+    workers_count = 0
+    product_count = 0
+    orders_count = 0
+    general_info = ()
+    
+    general_info = ''
+    if request.user.is_staff:
+        workers = User.objects.all() #ORM
+        items = Product.objects.all()
+        orders_count = Order.objects.all().count()
+        workers_count = workers.count()
+        product_count = items.count()
+        general_info = Info.objects.all()
+
     context = {
-        'workers':workers,
+        'workers': workers,
+        'workers_count' : workers_count,
+        'orders_count' : orders_count,
+        'product_count' : product_count,
+        'general_info': general_info
     }
     return render(request, 'dashboard/staff_detail.html',context)
+
+@login_required()
+def staff_update(request, pk):
+    if request.method == 'POST':
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        profile_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
+        if user_form.is_valid() and profile_form.is_valid():
+            user_form.save()
+            profile_form.save()
+            return redirect('dashboard-staff')
+    else:
+        user_form = UserUpdateForm(instance=request.user)
+        profile_form = ProfileUpdateForm(instance=request.user.profile)
+    context = {
+        'user_form':user_form,
+        'profile_form': profile_form,
+    }
+    return render(request, 'dashboard/staff_update.html', context)
 
 @login_required()
 def staff_delete(request, pk):
@@ -293,6 +330,32 @@ def order(request):
     }
     return render(request, 'dashboard/order.html',context)
 
+
+@login_required()
+def order_delete(request, pk):
+    item = Order.objects.get(id=pk)
+    if request.method == 'POST':
+        item.delete()
+        return redirect('dashboard-order')
+    return render(request, 'dashboard/product_delete.html')
+
+@login_required()
+def order_update(request, pk):
+    item = Order.objects.get(id=pk)
+    list = Order.objects.all()
+    if request.method=='POST':
+        form = OrderForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return redirect('dashboard-order')
+    else:
+        form = OrderForm(instance=item)
+    context = {
+        'form':form,
+        'order': item,
+        'list': list
+    }
+    return render(request, 'dashboard/order_update.html', context)
 class InfoCreateView(LoginRequiredMixin, CreateView):
     model = Info
     form_class = InfoForm

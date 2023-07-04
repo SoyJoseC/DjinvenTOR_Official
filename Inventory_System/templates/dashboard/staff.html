@@ -1,39 +1,50 @@
 {% extends 'base1.html' %}
-{% block title %}Staff Page{% endblock %}
 
+{% block title %}Stores{% endblock %}
 
 {% block content %}
 <div class="main-content">
     <section class="section">
-{% include 'partials/topnav.html' %}
-<div class="row my-4">
-    <div class="col-md-4"></div>
-    <div class="col-md-8">
-        <table class="table bg-white">
-            <thead class="bg-info text-white">
-                <tr>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col">First</th>
-                    <th scope="col">Phone</th>
-                    <th scope="col">Email</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for worker in workers %}
-                <tr>
-                    <th scope="row"><a class="btn btn-info btn-sm" href="{% url 'dashboard-staff-detail' worker.id %}">View</a></th>
-                    <th scope="row"><a class="btn btn-info btn-sm" href="{% url 'dashboard-staff-delete' worker.id %}">Delete</a></th>
-                    <td>{{ worker.username }}</td>
-                    <td>{{ worker.profile.phone }}</td>
-                    <td>{{ worker.email }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+        {% include 'partials/topnav.html' %}
+        <div class="container-fluid">
+            <div class="row my-4">
+                <div class="col-md-12 col-lg-4"></div>
+                <div class="col-md-12 col-lg-8">
+                    <div class="table-responsive">
+                        <table class="table bg-white">
+                            <thead class="bg-info text-white">
+                                <tr>
+                                    <th scope="col">First</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Store</th>
+                                    <th scope="col"></th>
+                                    <th scope="col"></th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for worker in workers %}
+                                <tr>
+                                    
+                                    <td>{{ worker.username }}</td>
+                                    <td>{{ worker.profile.phone }}</td>
+                                    <td>{{ worker.email }}</td>
+                                    <td>{{ worker.profile.store }}</td>
+                                    {% comment %} <td scope="row"><a class="btn btn-info btn-sm"
+                                        href="{% url 'dashboard-staff-detail' worker.id %}">View</a></td> {% endcomment %}
+                                    <td scope="row"><a class="btn btn-info btn-sm"
+                                        href="{% url 'dashboard-staff-update' worker.id %}">Update</a></td>
+                                    <td scope="row"><a class="btn btn-info btn-sm"
+                                        href="{% url 'dashboard-staff-delete' worker.id %}">Delete</a></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
-</section>
-</div>
-
 {% endblock %}
