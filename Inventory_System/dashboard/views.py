@@ -259,19 +259,19 @@ def order(request):
         match request.user.profile.store:
             case "PLT" as st:
                 orders = Order.objects.filter(store=st)
-                items = Product.objects.filter(store=st)
+                items = Product.objects.all()
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
-                product_count = items.count()
+                product_count = Product.objects.filter(store=st).count()
                 general_info = ()
             case "BC" as st:
                 orders = Order.objects.filter(store=st)
-                items = Product.objects.filter(store=st)
+                items = Product.objects.all()
                 orders_count = Order.objects.filter(store=st).count()
                 workers_count = User.objects.filter(profile=request.user.profile).count()
 
                 # workers_count = User.objects.filter(store=st).count()
-                product_count = items.count()
+                product_count = Product.objects.filter(store=st).count()
                 general_info = ()
             case _:
                 items = ()
