@@ -10,6 +10,7 @@ from django.views.generic import CreateView, ListView, DeleteView, UpdateView,De
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 import collections
+from django.db.models import Q
 
 # Create your views here.
 @login_required()
@@ -47,7 +48,7 @@ def index(request):
 def staff(request):
     items = ()
     orders = ()
-
+    condition_1 = Q(is_superuser=False)
     workers_count = 0
     product_count = 0
     orders_count = 0
@@ -55,7 +56,7 @@ def staff(request):
     form = OrderForm()
     general_info = ''
     if request.user.is_staff:
-        workers = User.objects.all() #ORM
+        workers = User.objects.filter(condition_1) #ORM
         items = Product.objects.all()
         orders_count = Order.objects.all().count()
         workers_count = workers.count()
@@ -65,19 +66,19 @@ def staff(request):
         match request.user.profile.store:
             case "PLT" as st:
                 print(request.user.profile.store)
-                workers = User.objects.filter(profile=request.user.profile)
+                workers = User.objects.filter(profile=request.user.profile & condition_1)
                 items = Product.objects.filter(store=st)
 
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
                 product_count = items.count()
                 general_info = ()
             case "BC" as st:
-                workers = User.objects.filter(profile=request.user.profile)
+                workers = User.objects.filter(profile=request.user.profile & condition_1)
                 items = Product.objects.filter(store=st)
 
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
@@ -159,7 +160,7 @@ def staff_delete(request, pk):
 @login_required()
 def product(request):
     form = ProductForm()
-    
+    condition_1 = Q(is_superuser=False)
     if request.method == 'POST':
         
         form = ProductForm(request.POST)
@@ -175,7 +176,7 @@ def product(request):
         items = Product.objects.all() #ORM
         # items = Product.objects.raw('SELECT * FROM dashboard_product')
         orders_count = Order.objects.all().count()
-        workers_count = User.objects.all().count()
+        workers_count = User.objects.filter(condition_1).count()
         product_count = items.count()
         general_info = Info.objects.all()
         
@@ -186,13 +187,13 @@ def product(request):
                 print(request.user.profile.store)
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
                 product_count = items.count()
                 general_info = ()
             case "BC" as st:
                 items = Product.objects.filter(store=st)
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = items.count()
@@ -247,12 +248,12 @@ def product_update(request, pk):
 
 @login_required()
 def order(request):
-    
+    condition_1 = Q(is_superuser=False)
     if request.user.is_staff:
         orders = Order.objects.all() #ORM
         items = Product.objects.all()
         orders_count = Order.objects.all().count()
-        workers_count = User.objects.all().count()
+        workers_count = User.objects.filter(condition_1).count()
         product_count = items.count()
         general_info = Info.objects.all()
     elif not request.user.is_staff: 
@@ -261,14 +262,14 @@ def order(request):
                 orders = Order.objects.filter(store=st)
                 items = Product.objects.all()
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
                 product_count = Product.objects.filter(store=st).count()
                 general_info = ()
             case "BC" as st:
                 orders = Order.objects.filter(store=st)
                 items = Product.objects.all()
                 orders_count = Order.objects.filter(store=st).count()
-                workers_count = User.objects.filter(profile=request.user.profile).count()
+                workers_count = User.objects.filter(profile=request.user.profile & condition_1).count()
 
                 # workers_count = User.objects.filter(store=st).count()
                 product_count = Product.objects.filter(store=st).count()
@@ -367,7 +368,7 @@ class InfoCreateView(LoginRequiredMixin, CreateView):
 def info(request):
     form = InfoForm()
     general_info = Info.objects.all()
-
+    condition_1 = Q(is_superuser=False)
     if request.method == 'POST':
         form = InfoForm(request.POST)
         if form.is_valid():
@@ -379,7 +380,7 @@ def info(request):
     if request.user.is_staff:
         items = Product.objects.all()
         orders_count = Order.objects.count()
-        workers_count = User.objects.count()
+        workers_count = User.objects.filter(condition_1).count()
         product_count = items.count()
     else:
         items = None
