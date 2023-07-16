@@ -26,6 +26,11 @@
                 </div>
 
                 <div class="form-outline mb-4">
+                    <input type="text" name="brand" id="id_brand" class="form-control form-control-lg" required/>
+                    <label class="form-label" for="id_brand" placeholder="Enter a valid brand">Brand</label>
+                </div>
+
+                <div class="form-outline mb-4">
                     <input type="number" name="quantity" id="id_quantity" class="form-control form-control-lg" required/>
                     <label class="form-label" for="id_quantity" placeholder="Enter a valid quantity">Quantity</label>
                 </div>
@@ -66,7 +71,7 @@
             <thead class="bg-info text-white">
                 <tr>
                     <th scope="col">Name</th>
-                    <!-- <th scope="col">Category</th> -->
+                    <th scope="col">Brand</th>
                     <th scope="col">Store</th>
                     <th scope="col">Quantity</th>
                     <th scope="col">Description</th>
@@ -79,7 +84,7 @@
                 {% for item in items %}
                 <tr>
                     <td>{{ item.name }}</td>
-                    <!-- <td>{{ item.category }}</td> -->
+                    <td>{{ item.brand }}</td>
                     <td>{{ item.store }}</td>
                     <td>{{ item.quantity }}</td>
                     
