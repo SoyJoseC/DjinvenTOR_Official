@@ -1,0 +1,64 @@
+{% extends 'base1.html' %}
+{% block title %}Update Order{% endblock %}
+
+{% block content %}
+
+
+<div class="main-content">
+    <section class="section">
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card card-body">
+                <h5>Update order from {{order.staff.username}}</h5>
+                <hr>
+                <form method="POST">
+                    {% csrf_token %}
+    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_product">Product Name:</label>
+                        <input type="text" name="product" id="id_product" class="form-control form-control-lg" value="{{order.product}}"
+                            list="list" autocomplete="off" />
+                        <datalist id="list">
+                            {% for i in list %}
+                            <option value="{{ i.product }}"></option>
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    
+    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_order_quantity">Quantity: </label>
+                        <input type="number" name="order_quantity" id="id_order_quantity" class="form-control form-control-lg" value="{{order.order_quantity}}"/>
+                        
+                    </div>
+                    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_store">Store:</label>
+                        <select name="store" id="id_store" class="form-control form-control-lg">
+                            <option value="PLT" {% if order.store == 'PLT' %}selected{% endif %}>Pretty Little Thing Gift Shop</option>
+                            <option value="BC" {% if order.store == 'BC' %}selected{% endif %}>Beauty Cafe</option>
+                            <option value="N/A" {% if order.store == 'N/A' %}selected{% endif %}>N/A</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_type_of_request">Request Type:</label>
+                        <select name="type_of_request" id="id_type_of_request" class="form-control form-control-lg">
+                            <option value="preorder" {% if order.type_of_request == 'preorder' %}selected{% endif %}>Pre-order</option>
+                            <option value="suggestion" {% if order.type_of_request == 'suggestion' %}selected{% endif %}>Suggestion</option>
+                            <option value="restock" {% if order.type_of_request == 'restock' %}selected{% endif %}>Restock</option>
+                        </select>
+                    </div>
+                    
+                    
+                    <input class="btn btn-info btn-block" type="submit" value="Update">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+</div>
+
+{% endblock %}

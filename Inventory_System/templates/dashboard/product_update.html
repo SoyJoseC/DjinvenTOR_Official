@@ -16,8 +16,9 @@
                     {% csrf_token %}
     
                     <div class="form-outline mb-4">
+                        <label class="form-label" for="id_name">Name:</label>
                         <input type="text" name="name" id="id_name" class="form-control form-control-lg" value="{{prod.name}}"/>
-                        <label class="form-label" for="id_name" >Name</label>
+                        
                     </div>
 
                     <div class="form-outline mb-4">
@@ -26,23 +27,24 @@
                     </div>
     
                     <div class="form-outline mb-4">
+                        <label class="form-label" for="id_quantity">Quantity:</label>
                         <input type="number" name="quantity" id="id_quantity" class="form-control form-control-lg" value="{{prod.quantity}}"/>
-                        <label class="form-label" for="id_quantity">Quantity</label>
-                    </div>
-                    
-                    <div class="form-outline mb-4">
-                        {{form.category}}
-                        <label class="form-label" for="id_category">Category</label>
+                        
                     </div>
 
                     <div class="form-outline mb-4">
-                        {{form.store}}
-                        <label class="form-label" for="id_store">Store</label>
+                        <label class="form-label" for="id_store">Store:</label>
+                        <select name="store" id="id_store" class="form-control form-control-lg">
+                            <option value="PLT" {% if prod.store == 'PLT' %}selected{% endif %}>Pretty Little Thing Gift Shop</option>
+                            <option value="BC" {% if prod.store == 'BC' %}selected{% endif %}>Beauty Cafe</option>
+                            <option value="N/A" {% if prod.store == 'N/A' %}selected{% endif %}>N/A</option>
+                        </select>
                     </div>
                     
                     <div class="form-outline mb-4">
-                        <textarea type="text" name="description" id="id_description" class="form-control form-control-lg" value="{{prod.description}}"> </textarea>
                         <label class="form-label" for="id_description">Description</label>
+                        <textarea type="text" name="description" id="id_description" class="form-control form-control-lg" value="{{prod.description}}"> </textarea>
+                       
                     </div>
                     
                     <input class="btn btn-info btn-block" type="submit" value="Update">

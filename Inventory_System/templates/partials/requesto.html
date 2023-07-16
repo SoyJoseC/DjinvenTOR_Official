@@ -14,18 +14,25 @@
             <form method="POST">
                 {% csrf_token %}
                 <div class="form-outline mb-4">
-                    
-                    <input type="text" name="product" id="id_product"  class="form-control form-control-lg" required>
-                    
-                    <label class="form-label" for="id_product" placeholder="Enter product">Product</label>
+                    <label class="form-label" for="id_product">Product Name:</label>
+                    <input type="text" name="product" id="id_product" class="form-control form-control-lg"
+                        list="items" autocomplete="off" />
+                    <datalist id="items">
+                        {% for i in items %}
+                        <option value="{{ i.name }}"></option>
+                        {% endfor %}
+                    </datalist>
                 </div>
+                
 
                 <div class="form-outline mb-4">
+                    <label class="form-label" for="id_order_quantity" placeholder="Enter a valid quantity">Quantity: </label>
                     <input type="number" name="order_quantity" id="id_order_quantity" class="form-control form-control-lg" required/>
-                    <label class="form-label" for="id_order_quantity" placeholder="Enter a valid quantity">Quantity</label>
+                    
                 </div>
 
                 <div class="form-outline mb-4">
+                    <label class="form-label" for="id_order_quantity" placeholder="Enter a valid quantity">Type of Request: </label>
                     <select name="type_of_request" class="select form-control">
                         
                         <option disabled>-----</option>
@@ -34,7 +41,7 @@
                         {% endfor %}
                     </select>
                     
-                    <label class="form-label" for="id_order_quantity" placeholder="Enter a valid quantity">Type of Request</label>
+                    
                 </div>
               
                 <input type="hidden" name="store" value="{{user.profile.store}}">

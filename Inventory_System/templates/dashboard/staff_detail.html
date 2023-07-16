@@ -1,10 +1,10 @@
 {% extends 'base1.html' %}
-{% block title %} Staff Page {% endblock %}
+{% block title %} Staff Details {% endblock %}
 
 {% block content %}
 <div class="main-content">
     <section class="section">
-{% include 'partials/topnav.html' %}
+        {% include 'partials/topnav.html' %}
 <div class="row my-4">
     <div class="col-md-4"></div>
     <div class="col-md-8">
@@ -30,7 +30,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">Phone</th>
-                                <td>{{ workers.profile.phone }}</td>
+                                <td>{{ workers.phone }}</td>
                             </tr>
                             <tr>
                                 <th scope="row">Address</th>

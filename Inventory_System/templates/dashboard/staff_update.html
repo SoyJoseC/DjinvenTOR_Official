@@ -1,0 +1,71 @@
+{% extends 'base1.html' %}
+{% block title %}Update Page{% endblock %}
+
+{% block content %}
+
+
+<div class="main-content">
+    <section class="section">
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card card-body">
+                <h5>Update {{workers.username}}'s Profile</h5>
+                <hr>
+                <form method="POST">
+                    {% csrf_token %}
+    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_username">Username:</label>
+                        {{user_form.username}}
+                        
+                    </div>
+
+                    <!-- <div class="form-outline mb-4 col-md-12">
+                        <label class="form-label" for="id_username">Username</label>
+                        {{user_form.username}}
+                    </div> -->
+    
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_email">Email:</label>
+                       {{user_form.email}}
+                        
+                    </div>
+
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_address">Address:</label>
+                        {{profile_form.address}}
+                        
+                    </div>
+
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_phone">Phone:</label>
+                        {{profile_form.phone}}
+                        
+                    </div>
+
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_image">Image:</label>
+                        {{profile_form.image}}
+                        
+                    </div>
+
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="id_store">Store:</label>
+                        <select name="store" id="id_store" class="form-control form-control-lg">
+                            <option value="PLT" {% if profile_form.store == 'PLT' %}selected{% endif %}>Pretty Little Thing Gift Shop</option>
+                            <option value="BC" {% if profile_form.store == 'BC' %}selected{% endif %}>Beauty Cafe</option>
+                            <option value="N/A" {% if profile_form.store == 'N/A' %}selected{% endif %}>N/A</option>
+                        </select>
+                    </div>
+                    
+                    <input class="btn btn-info btn-block" type="submit" value="Update">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+</div>
+
+{% endblock %}
