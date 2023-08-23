@@ -108,10 +108,10 @@
                 {% if user.is_authenticated %}
                 <ul class="dropdown-menu">
                   {% if user.is_staff %}
-                  <li><a class="nav-link" href="{% url 'dashboard-staff' %}">Staff List</a></li>
+                  <li><a class="nav-link" href="{% url 'dashboard-staff' %}">Staff</a></li>
                   {% endif %}
                   <li><a class="nav-link" href="{% url 'dashboard-product' %}">Products</a></li>
-                  <li><a class="nav-link" href="{% url 'dashboard-order' %}">Order List</a></li>
+                  <li><a class="nav-link" href="{% url 'dashboard-order' %}">Orders</a></li>
                   <li><a class="nav-link" href="{% url 'user-profile' %}">Profile</a></li>
                   {% if user.is_staff %}
                   <li><a class="nav-link" href="{% url 'info' %}">General Info Cast</a></li>
