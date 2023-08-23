@@ -27,6 +27,7 @@ class Info(models.Model):
 
 class Product(models.Model):
     name = models.CharField(max_length=100, null=True)
+    brand = models.CharField(max_length=100, null=True, blank=True)
     # category = models.CharField(max_length=20,choices=CATEGORY,null=True)
     quantity = models.PositiveBigIntegerField(null=True)
     store = models.CharField(max_length=50, choices=STORE, default='N/A')

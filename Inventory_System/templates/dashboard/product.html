@@ -21,44 +21,49 @@
                         <hr>
                         <form method="POST">
                             {% csrf_token %}
-
+            
                             <div class="form-outline mb-4">
-                                <label class="form-label" for="id_name">Product Name:</label>
-                                <input type="text" name="name" id="id_name" class="form-control form-control-lg"
-                                    list="items" autocomplete="off" />
-                                <datalist id="items">
-                                    {% for i in items %}
-                                    <option value="{{ i.name }}"></option>
-                                    {% endfor %}
-                                </datalist>
+                                <input type="text" name="name" id="id_name" class="form-control form-control-lg" required/>
+                                <label class="form-label" for="id_name" placeholder="Enter a valid name">Name</label>
                             </div>
-
+            
                             <div class="form-outline mb-4">
-                                <label class="form-label" for="id_quantity"
-                                    placeholder="Enter a valid quantity">Quantity:</label>
-                                <input type="number" name="quantity" id="id_quantity"
-                                    class="form-control form-control-lg" required/>
-                                
+                                <input type="text" name="brand" id="id_brand" class="form-control form-control-lg" required/>
+                                <label class="form-label" for="id_brand" placeholder="Enter a valid brand">Brand</label>
                             </div>
-
+            
                             <div class="form-outline mb-4">
-                                <label class="form-label" for="id_store">Store:</label>
+                                <input type="number" name="quantity" id="id_quantity" class="form-control form-control-lg" required/>
+                                <label class="form-label" for="id_quantity" placeholder="Enter a valid quantity">Quantity</label>
+                            </div>
+            
+                            <!-- <div class="form-outline mb-4">
+                                <select name="category" class="select form-control">
+                                    <option disabled>-----</option>
+                                    <option value="Stationary">Stationary</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Cosmetics">Cosmetics</option>
+                                </select>
+                                <label class="form-label" for="id_category">Category</label>
+                            </div> -->
+            
+                            <div class="form-outline mb-4">
                                 <select name="store" class="select form-control">
                                     <option disabled>-----</option>
                                     <option value="N/A">N/A</option>
                                     <option value="PLT">Pretty Little Thing Gift Shop</option>
                                     <option value="BC">Beauty Cafe</option>
                                 </select>
-                                
+                                <label class="form-label" for="id_store">Store</label>
                             </div>
-
+            
                             <div class="form-outline mb-4">
-                                <label class="form-label" for="id_description">Description:</label>
-                                <textarea type="text" name="description" id="id_description"
-                                    class="form-control form-control-lg" required> </textarea>
-                                
+                                <textarea type="text" name="description" id="id_description" class="form-control form-control-lg" required> </textarea>
+                                <label class="form-label" for="id_description">Description</label>
                             </div>
-
+            
+                            {% comment %} <input type="hidden" name="store" value="{{user.profile.store}}"> {% endcomment %}
                             <input class="btn btn-info btn-block" type="submit" value="Add">
                         </form>
                     </div>
@@ -69,25 +74,31 @@
                             <thead class="bg-info text-white">
                                 <tr>
                                     <th scope="col">Name</th>
+                                    <th scope="col">Brand</th>
                                     <th scope="col">Store</th>
                                     <th scope="col">Quantity</th>
                                     <th scope="col">Description</th>
                                     <th scope="col">Activity</th>
+                                    
+                
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for item in items %}
                                 <tr>
                                     <td>{{ item.name }}</td>
+                                    <td>{{ item.brand }}</td>
                                     <td>{{ item.store }}</td>
                                     <td>{{ item.quantity }}</td>
-                                    <td>{{ item.description | truncatechars:15 }}</td>
+                                    
+                                    <td>{{item.description | truncatechars:15 }}</td>
                                     <td>
                                         <a class="btn btn-info btn-sm mr-2"
                                             href="{% url 'dashboard-product-update' item.id %}">Edit</a>
                                         <a class="btn btn-danger btn-sm ml-2"
                                             href="{% url 'dashboard-product-delete' item.id %}">Delete</a>
                                     </td>
+                                    
                                 </tr>
                                 {% endfor %}
                             </tbody>
@@ -96,6 +107,8 @@
                 </div>
             </div>
         </div>
-    </section>
+        
+    </div>
+    
 </div>
-{% endblock %}
+{% endblock content %}

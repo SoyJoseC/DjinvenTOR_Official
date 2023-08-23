@@ -16,10 +16,10 @@
                 <div class="form-outline mb-4">
                     <label class="form-label" for="id_product">Product Name:</label>
                     <input type="text" name="product" id="id_product" class="form-control form-control-lg"
-                        list="orders" autocomplete="off" />
-                    <datalist id="orders">
-                        {% for i in orders %}
-                        <option value="{{ i.product }}"></option>
+                        list="items" autocomplete="off" />
+                    <datalist id="items">
+                        {% for i in items %}
+                        <option value="{{ i.name }}"></option>
                         {% endfor %}
                     </datalist>
                 </div>
