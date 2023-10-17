@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{% block title %}
+Logout
+{% endblock title %}
+
+
+
 {% block content %}
   <p>Logged out!</p>
   <a href="{% url 'user-login'%}">Click here to login again.</a>
